@@ -37,7 +37,7 @@ project
 ## UI組件封裝原則
 
 ## 文件夾及文件命名
-1. 原則上，所有文件都以`basename`+`extension`的形式構成。
+1. 原則上，所有文件名都以`basename`+`extension`的形式構成。
 1. `basename`中的單詞，用`period`（`.`）隔開。
 1. 文件名中不能出現空格。
 1. 同一個頁面元素的背景圖片，如果有多種狀態，圖片名應該反映出其代表的狀態，如`phone.normal.jpg`、`phone.active.jpg`、`phone.disabled.jpg`。
