@@ -90,5 +90,5 @@ f | function
 1. 一行代碼末尾不應加空格。
 1. `if`/`else`/`for`/`while`/`try`語句不應省略花括號。
 
-## FAQ
+## FAQs
 1. css類名，為何使用三種方式組合？
