@@ -52,7 +52,7 @@ project
 1. 各個層級用`dash`（`-`）分隔開，即`B-E`。
 1. 各個層級原則上只用一個單詞表示，如`footer-logo`。如果一個單詞難以清楚表達，則用詞組，詞組的各個單詞用`underscore`分隔開，如`science_fiction-harry_potter`。
 1. 為了達到重用的目的，少量常用的樣式可以使用原子類，比如移動端項目中的背景圖片`.background{background-size:100% 100%}`。
-1. 狀態標記是用來表明該元素在元素關係，或者UI邏輯中，所處的狀態。數量有限，且使用約定俗成的單詞，如`active`、`firs`、`last`、`disabled`、`hidden`。
+1. 狀態標記是用來表明該元素在元素關係，或者UI邏輯中，所處的狀態。數量有限，且使用約定俗成的單詞，如`active`、`firs`、`last`、`disabled`、`hidden`、`odd`、`even`。
 
 ## javascript變量命名：
 1. 基本原則，變量名+後綴。
@@ -74,6 +74,7 @@ d | date
 o | object
 a | array
 f | function
+cb| 回調函數
 
 ## javascript編程指導原則
 1. 不應使用過時和廢棄的`API`，如`jQuery`的`click`、`load`等函數。
