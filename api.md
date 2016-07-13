@@ -42,3 +42,25 @@ setting | 否 | json    | {onchange:function(){}}
 参数名 | 必需 | 数据类型 | 说明
 ----- | ---- | ------- | ------
 setting | 是 | json     | 构造函数中的回调函数部分，例如：{onchange:function(){}}
+## Tips
+### 用法及说明：
+1. `<div class="foo" id="foo"></div>`
+1. `new Tips("#foo",{titleColor: "white",content: "target偏左,移動三角形指向水平正中(5)",position: "top",size:"default",});`
+
+### 构造函数
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+selector | 是| string/node|可以是选择器字符串、DOM节点、jquery对象
+setting | 否 | json    | 
+setting属性细节
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+title  | 否  |  string | 
+titleColor|否|  string | grb/#/color name
+content| 是  |  string | 
+titleBackgroundColor|否|string| grb/#/color name
+contentColor|否|string | grb/#/color name
+contentBackgroundColor|否|string | grb/#/color name
+position|否  | string | top bottom left right
+size   | 否  | string | small middle default big
+pieriod| 否  | number | 毫秒
