@@ -52,15 +52,17 @@ setting | 是 | json     | 构造函数中的回调函数部分，例如：{onch
 ----- | ---- | ------- | ------
 selector | 是| string/node|可以是选择器字符串、DOM节点、jquery对象
 setting | 否 | json    | 
+
 setting属性细节
+
 参数名 | 必需 | 数据类型 | 说明
 ----- | ---- | ------- | ------
-title  | 否  |  string | 
+title  | 否  |  string |   
 titleColor|否|  string | grb/#/color name
 content| 是  |  string | 
-titleBackgroundColor|否|string| grb/#/color name
-contentColor|否|string | grb/#/color name
-contentBackgroundColor|否|string | grb/#/color name
-position|否  | string | top bottom left right
+titleBackgroundColor | 否 | string | grb/#/color name
+contentColor | 否 | string | grb/#/color name
+contentBackgroundColor | 否 | string | grb/#/color name
+position | 否  | string | top bottom left right
 size   | 否  | string | small middle default big
 pieriod| 否  | number | 毫秒
