@@ -296,6 +296,7 @@ setting| 是  | json    | 构造函数中的回调函数部分
 
 ### alert
 弹出警告框
+
 参数名 | 必需 | 数据类型 | 说明
 ----- | ---- | ------- | ------
 setting| 是  | json    | 
@@ -311,6 +312,7 @@ theme|否|string|
 
 ### confirm
 弹出确认框
+
 参数名 | 必需 | 数据类型 | 说明
 ----- | ---- | ------- | ------
 setting| 是  | json    | 
@@ -325,3 +327,39 @@ onYes |否    |function  |无参数
 onNo |否    |function  |无参数
 theme|否|string|
 
+## ButtonGroup
+### 用法及说明:
+1. 
+```html
+    <div id="group1" class="btn_group">
+        <div class="btn_group-item" data-value="man">男</div>
+        <div class="btn_group-item" data-value="woman">女</div>
+    </div>
+```
+1. 除了类名btn_group和btn_group-item，属性data-value也是必须的，其相当于radio和checkbox的value属性
+
+### 构造函数
+可以在一个DOM节点上多次构造组件，但是第一次构造之后，其后的函数调用会忽略回调函数以外的其他参数
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+selector| 是 |string/node|可以是选择器字符串、DOM节点、jquery对象
+setting | 是 |  json   | 
+
+setting属性细节
+
+参数名 | 必需 | 数据类型 | 说明
+-----  | ---- | -------  | ------
+type      |否    |string    |single multiple，默认为single
+onchange  |否    |function  |single情况下，两个参数，current和last，multiple情况下，三个参数changed, current, last
+defaultValue |否 |string/array  |multiple情况下为数组，single情况下为string
+
+### bind
+绑定回调函数，返回组件本身
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+setting| 是  | json    | 构造函数中的回调函数部分
+
+### val
+返回当前选中的值，single情况下，为字符串，multiple情况下，为数组
