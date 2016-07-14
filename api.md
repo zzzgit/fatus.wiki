@@ -15,7 +15,7 @@ checked | 是 | boolean | 表明组件当前是否处于选中状态
 参数名 | 必需 | 数据类型 | 说明
 ----- | ---- | ------- | ------
 selector | 是| string/node|可以是选择器字符串、DOM节点、jquery对象
-setting | 否 | json    | {onchange:function(){}}
+setting | 否 | json    | {onchange:function(state){}}
 ### check
 将组件切换到选中状态，返回组件本身
 
@@ -41,7 +41,7 @@ setting | 否 | json    | {onchange:function(){}}
 
 参数名 | 必需 | 数据类型 | 说明
 ----- | ---- | ------- | ------
-setting | 是 | json     | 构造函数中的回调函数部分，例如：{onchange:function(){}}
+setting | 是 | json     | 构造函数中的回调函数部分，例如：{onchange:function(state){}}
 ## Tips
 ### 用法及说明：
 1. `<div class="foo" id="foo"></div>`
@@ -102,5 +102,58 @@ pieriod| 否  | number | 毫秒
 参数名 | 必需 | 数据类型 | 说明
 ----- | ---- | ------- | ------
 selector | 是| string/node|可以是选择器字符串、DOM节点、jquery对象
-setting | 否 | json    | {onchange:function(){}}
+setting | 否 | json    | {onchange:function(current,last){}}
 
+setting属性细节
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+title |  否  |  string |   
+defaultIndex|否|string | 默认0
+trigger| 否  | string  |mouseenter/click/none，默认click
+onchange| 否 | string  |带两个参数，current、last
+### switchTo
+导航到某个选项卡，返回组件本身
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+index | 是   | number  | 从0开始
+### bind
+绑定回调函数，返回组件本身
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+setting| 是  | json    | 构造函数中的回调函数部分，例如：{onchange:function(current,last){}}
+## Table
+### 用法及说明
+给普通table元素添加额外功能
+### 构造函数
+可以在一个DOM点上多次构造组件，但是第一次构造之后，其后的函数调用会忽略回调函数以外的其他参数
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+selector | 是| string/node|可以是选择器字符串、DOM节点、jquery对象
+
+### edit
+使某个单元格处于编辑状态，返回组件本身
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+selector| 是  |string/node|可以是选择器字符串、DOM节点、jquery对象，指向某个单元格
+
+## Select
+### 用法及说明
+1. 模拟原生select控件
+1. 
+``` javascript
+    <div class="select bar">
+        <div class="select-holder"></div>
+        <div class="select-menu">
+            <div class="select-option" data-value="2">顺丰快递</div>
+            <div class="select-option" data-value="3">圆通快递</div>
+            <div class="select-option" data-value="4">韵达快递</div>
+            <div class="select-option" data-value="5">丰通快递</div>
+        </div>
+    </div>
+```
+###
