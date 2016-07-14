@@ -10,7 +10,7 @@
 ----- | ---- | ------- | ------
 checked | 是 | boolean | 表明组件当前是否处于选中状态
 ### 构造函数
-可以在一个DOM点上多次构造组件，但是第一次构造之后，其后的函数调用会忽略回调函数以外的其他参数
+可以在一个DOM节点上多次构造组件，但是第一次构造之后，其后的函数调用会忽略回调函数以外的其他参数
 
 参数名 | 必需 | 数据类型 | 说明
 ----- | ---- | ------- | ------
@@ -77,11 +77,9 @@ pieriod| 否  | number | 毫秒
             <div class="tab-item">2</div>
             <div class="tab-item">3</div>
         </div>
-        <div class="body">
         <div class="tab-content">一</div>
         <div class="tab-content">二</div>
         <div class="tab-content">三</div>
-        </div>
     </div>
 ```
 ```javascript
@@ -97,7 +95,7 @@ pieriod| 否  | number | 毫秒
 参数名 | 只读 | 数据类型 | 说明
 ----- | ---- | ------- | ------
 ### 构造函数
-可以在一个DOM点上多次构造组件，但是第一次构造之后，其后的函数调用会忽略回调函数以外的其他参数
+可以在一个DOM节点上多次构造组件，但是第一次构造之后，其后的函数调用会忽略回调函数以外的其他参数
 
 参数名 | 必需 | 数据类型 | 说明
 ----- | ---- | ------- | ------
@@ -117,7 +115,7 @@ onchange| 否 | string  |带两个参数，current、last
 
 参数名 | 必需 | 数据类型 | 说明
 ----- | ---- | ------- | ------
-index | 是   | number  | 从0开始
+index | 是   | number  | 
 ### bind
 绑定回调函数，返回组件本身
 
@@ -128,32 +126,202 @@ setting| 是  | json    | 构造函数中的回调函数部分，例如：{oncha
 ### 用法及说明
 给普通table元素添加额外功能
 ### 构造函数
-可以在一个DOM点上多次构造组件，但是第一次构造之后，其后的函数调用会忽略回调函数以外的其他参数
+可以在一个DOM节点上多次构造组件，但是第一次构造之后，其后的函数调用会忽略回调函数以外的其他参数
 
 参数名 | 必需 | 数据类型 | 说明
 ----- | ---- | ------- | ------
 selector | 是| string/node|可以是选择器字符串、DOM节点、jquery对象
-
 ### edit
 使某个单元格处于编辑状态，返回组件本身
 
 参数名 | 必需 | 数据类型 | 说明
 ----- | ---- | ------- | ------
 selector| 是  |string/node|可以是选择器字符串、DOM节点、jquery对象，指向某个单元格
-
 ## Select
 ### 用法及说明
 1. 模拟原生select控件
 1. 
-``` javascript
-    <div class="select bar">
+``` html
+    <div class="select foo">
         <div class="select-holder"></div>
         <div class="select-menu">
-            <div class="select-option" data-value="2">顺丰快递</div>
-            <div class="select-option" data-value="3">圆通快递</div>
-            <div class="select-option" data-value="4">韵达快递</div>
-            <div class="select-option" data-value="5">丰通快递</div>
+            <div class="select-option" data-value="1">顺丰快递</div>
+            <div class="select-option" data-value="2">圆通快递</div>
         </div>
     </div>
 ```
 ###
+1. 以上除了select、select-holder、select-menu、select-option等类名，data-value属性也不可少，其相当于原生option元素上的value属性
+1. 
+``` javascript
+        new Select(".foo", {
+            onchange: function(current, last) {
+                console.log(last + "——→" + current)
+            },
+            defaultValue: "2",
+            tips: "订单状态",
+            theme: "rrm-circular" //rrm-circular圆角,rrm-square直角
+        });
+```
+### 构造函数
+可以在一个DOM节点上多次构造组件，但是第一次构造之后，其后的函数调用会忽略回调函数以外的其他参数
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+selector| 是 |string/node|可以是选择器字符串、DOM节点、jquery对象
+setting | 否 |  json   | 
+
+setting属性细节
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+defaultValue|否|  string | 默认选中项
+tips   |  否 |  string | 初始状态显示文字，如果defaultValue，则defaultValue优先
+theme| 否  |  string | 皮肤风格
+onchange|否|function| function(current,last){}
+### switchTo
+切换到某个选项，返回组件本身
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+value | 是   | string  | 
+### val
+获取或设置选中项，不带参数则是getter函数，setter函数返回组件本身
+
+参数名 | 必需 | 数据类型 | 说明
+------ | ---- | -------  | ------
+value  | 否   | string   | 
+### bind
+绑定回调函数，返回组件本身
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+setting| 是  | json    | 构造函数中的回调函数部分，例如：{onchange:function(current,last){}}
+## Pagination
+### 用法及说明
+1. 分页器本身不负责数据的获取与更新
+1. 回调函数控制数据的更新
+
+### 构造函数
+可以在一个DOM节点上多次构造组件，但是第一次构造之后，其后的函数调用会忽略回调函数以外的其他参数
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+selector| 是 |string/node|可以是选择器字符串、DOM节点、jquery对象
+setting | 否 |  json   | 
+
+setting属性细节
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+totalPages|是|  number | 总页数，默认20
+visiblePages|是| number | 可视区域显示的数字个数，默认8
+currentPage| 否| number | 默认1
+canStepOver|否|boolean|是否显示上一页下一页，默认false
+canGetEnd  |否|boolean|是否显示第一页最后一页，默认false
+onchange|否|function| function(current,last){}
+### navigateTo
+跳到第几页，返回组件本身
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+index | 是   | number  |
+### getCurrentPage
+获取当前处于的页数，返回number
+### bind
+绑定回调函数，返回组件本身
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+setting| 是  | json    | 构造函数中的回调函数部分，例如：{onchange:function(current,last){}}
+## Navigator
+### 用法及说明：
+导航菜单
+### 构造函数
+可以在一个DOM节点上多次构造组件，但是第一次构造之后，其后的函数调用会忽略回调函数以外的其他参数
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+selector| 是 |string/node|可以是选择器字符串、DOM节点、jquery对象
+setting | 否 |  json   | 
+
+setting属性细节
+
+参数名 | 必需 | 数据类型 | 说明
+-----  | ---- | -------  | ------
+data   |是    |json      |
+onchange|否   | function |{onchange: function(hash) {window.alert("刚刚点击了:" + hash);}}
+
+### bind
+绑定回调函数，返回组件本身
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+setting| 是  | json    | 构造函数中的回调函数部分，例如：{onchange:function(hash){}}
+## LightBox
+### 用法及说明：
+LightBox
+### 构造函数
+可以在一个DOM节点上多次构造组件，但是第一次构造之后，其后的函数调用会忽略回调函数以外的其他参数
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+selector| 是 |string/node|可以是选择器字符串、DOM节点、jquery对象
+setting | 否 |  json   | 
+
+setting属性细节
+
+参数名 | 必需 | 数据类型 | 说明
+-----  | ---- | -------  | ------
+position|否   |string    |center,top,bottom默认为center
+onshow |否    |function  |无参数
+onhide |否    |function  |无参数
+
+### bind
+绑定回调函数，返回组件本身
+
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+setting| 是  | json    | 构造函数中的回调函数部分
+
+### hide
+隐藏内容，返回组件本身
+
+### show
+显示内容，返回组件本身
+## Dialog
+### 用法与说明：
+1. 只提供静态函数
+2. 只提供alert和confirm两个函数
+
+### alert
+弹出警告框
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+setting| 是  | json    | 
+
+setting属性细节
+
+参数名 | 必需 | 数据类型 | 说明
+-----  | ---- | -------  | ------
+title|否   |string    |
+msg |是    |string  |
+onYes |否    |function  |无参数
+theme|否|string|
+
+### confirm
+弹出确认框
+参数名 | 必需 | 数据类型 | 说明
+----- | ---- | ------- | ------
+setting| 是  | json    | 
+
+setting属性细节
+
+参数名 | 必需 | 数据类型 | 说明
+-----  | ---- | -------  | ------
+title|否   |string    |
+msg |是    |string  |
+onYes |否    |function  |无参数
+onNo |否    |function  |无参数
+theme|否|string|
+
